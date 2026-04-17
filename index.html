@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台中小旅行 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Caveat:wght@500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7a9e7e;
+    --sage-light: #b5cdb7;
+    --sage-pale: #e8f0e9;
+    --cream: #fdf8f0;
+    --warm: #f5ece0;
+    --terracotta: #c4714f;
+    --terracotta-light: #e8a98a;
+    --brown: #6b4c3b;
+    --brown-light: #a07060;
+    --yellow: #f0c84b;
+    --yellow-light: #faeaa0;
+    --sky: #7ab8c4;
+    --sky-light: #c5e0e6;
+    --ink: #2d2416;
+    --ink-soft: #4a3f30;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--sage-pale);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, var(--sage-light) 0%, transparent 70%);
+    opacity: 0.5;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, var(--terracotta-light) 0%, transparent 70%);
+    opacity: 0.3;
+  }
+
+  .cover-deco {
+    font-size: 64px;
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 16px;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .cover-tag {
+    background: var(--terracotta);
+    color: white;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .cover-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(36px, 8vw, 64px);
+    font-weight: 900;
+    color: var(--brown);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-title span {
+    color: var(--sage);
+  }
+
+  .cover-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--brown-light);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .cover-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+
+  .badge {
+    background: white;
+    border: 2px solid var(--sage-light);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--sage);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .cover-map-hint {
+    font-size: 11px;
+    color: var(--brown-light);
+    letter-spacing: 1px;
+    text-align: center;
+    font-style: italic;
+  }
+
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--terracotta);
+    color: white;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 20px;
+    box-shadow: 0 4px 14px rgba(196,113,79,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .map-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(196,113,79,0.45);
+  }
+
+  .map-btn-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--sky);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    margin-top: 10px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .map-btn-inline:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  /* leaf decorations */
+  .leaf {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.25;
+    animation: sway 4s ease-in-out infinite;
+  }
+  .leaf:nth-child(2) { top: 10%; left: 8%; animation-delay: 0.5s; }
+  .leaf:nth-child(3) { top: 20%; right: 10%; font-size: 20px; animation-delay: 1s; }
+  .leaf:nth-child(4) { bottom: 25%; left: 12%; font-size: 22px; animation-delay: 1.5s; }
+  .leaf:nth-child(5) { bottom: 15%; right: 8%; animation-delay: 2s; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    padding: 48px 24px 20px;
+    text-align: center;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .section-label::before, .section-label::after {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--terracotta-light);
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--brown);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    padding: 0 20px 20px;
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--sage-light), var(--terracotta-light), var(--sage-light));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    position: relative;
+    animation: slideIn 0.5s ease both;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .time-col {
+    min-width: 80px;
+    text-align: right;
+    padding-top: 14px;
+    flex-shrink: 0;
+  }
+
+  .time-text {
+    font-family: 'Caveat', cursive;
+    font-size: 15px;
+    color: var(--brown-light);
+    line-height: 1.3;
+  }
+
+  .dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--sage);
+    flex-shrink: 0;
+    margin-top: 18px;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.2s;
+  }
+
+  .timeline-item:hover .dot {
+    transform: scale(1.3);
+    border-color: var(--terracotta);
+  }
+
+  .card {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    padding: 16px 18px;
+    border: 1.5px solid #ede8e0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .card-emoji {
+    font-size: 24px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.4;
+  }
+
+  .card-subtitle {
+    font-size: 11px;
+    color: var(--brown-light);
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  .card-body {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  .card-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--yellow-light);
+    border-left: 3px solid var(--yellow);
+    padding: 5px 10px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    color: #6b5a00;
+    margin-top: 8px;
+  }
+
+  /* food chips */
+  .food-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .food-chip {
+    background: var(--sage-pale);
+    border: 1.5px solid var(--sage-light);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--sage);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    transition: background 0.2s;
+  }
+
+  .food-chip:hover {
+    background: var(--sage-light);
+    color: white;
+  }
+
+  /* travel card */
+  .travel-card {
+    background: linear-gradient(135deg, var(--sky-light), #e8f4f7);
+    border: 1.5px solid var(--sky);
+  }
+
+  .travel-card .card-title { color: var(--sky); filter: brightness(0.7); }
+
+  .route-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .route-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #3a6b75;
+  }
+
+  /* period dividers */
+  .period-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 16px;
+    max-width: 680px;
+    margin: 0 auto;
+    padding-left: 20px;
+  }
+
+  .period-pill {
+    background: var(--terracotta);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  .period-pill.afternoon {
+    background: var(--sky);
+  }
+
+  .period-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(196,113,79,0.3), transparent);
+    margin-right: 20px;
+  }
+
+  /* ── MAP SECTION ── */
+  .map-section {
+    background: var(--warm);
+    padding: 40px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--sage-light) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.2;
+  }
+
+  .coord-display {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--terracotta);
+    background: white;
+    border: 2px dashed var(--terracotta-light);
+    border-radius: 12px;
+    padding: 12px 24px;
+    display: inline-block;
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── TIPS SECTION ── */
+  .tips-section {
+    padding: 32px 24px 48px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .tip-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1.5px solid #ede8e0;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .tip-card:hover { transform: translateY(-3px); }
+
+  .tip-icon { font-size: 28px; margin-bottom: 8px; }
+  .tip-title { font-size: 13px; font-weight: 600; color: var(--brown); margin-bottom: 4px; }
+  .tip-text { font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  footer strong {
+    color: white;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <span class="leaf">🌿</span>
+  <span class="leaf">🍃</span>
+  <span class="leaf">🌱</span>
+  <span class="leaf">🌿</span>
+
+  <div class="cover-deco">🏔️</div>
+  <div class="cover-tag">ONE DAY TRIP · 台中一日遊</div>
+  <h1 class="cover-title">大坑步道<span> × </span>台中港</h1>
+  <p class="cover-subtitle">爬山、吃美食、逛 Outlet ✨</p>
+
+  <div class="cover-badges">
+    <div class="badge">📍 集合：行天宮 2 號出口</div>
+    <div class="badge">🕘 出發 9:00</div>
+    <div class="badge">🚗 自駕前往</div>
+    <div class="badge">🌅 日落 18:30</div>
+  </div>
+
+  <a href="https://maps.app.goo.gl/oiJYrmVANgSeK8jNA" target="_blank" class="map-btn">
+    🗺️ 開啟完整路線導航
+  </a>
+  <p class="cover-map-hint" style="margin-top:12px;">24° 37' 35" N &nbsp;|&nbsp; 120° 21' 59" E</p>
+</div>
+
+<!-- MORNING -->
+<div class="section-header reveal">
+  <div class="section-label">MORNING</div>
+  <div class="section-title">☀️ 上午行程</div>
+</div>
+
+<div class="period-divider reveal">
+  <div class="period-pill">上午</div>
+  <div class="period-line"></div>
+</div>
+
+<div class="timeline">
+
+  <div class="timeline-item reveal">
+    <div class="time-col"><div class="time-text">9:00</div></div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-emoji">🚉</div>
+        <div>
+          <div class="card-title">出發！集合點</div>
+          <div class="card-subtitle">行天宮 2 號出口</div>
+        </div>
+      </div>
+      <div class="card-body">準時到齊，出發台中！大家記得帶水跟舒適的運動鞋 👟</div>
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="time-col"><div class="time-text">9:00<br>↓<br>11:10</div></div>
+    <div class="dot"></div>
+    <div class="card travel-card">
+      <div class="card-header">
+        <div class="card-emoji">🚗</div>
+        <div>
+          <div class="card-title">行天宮 → 大坑</div>
+          <div class="card-subtitle">車程約 1h40 ～ 2h10</div>
+        </div>
+      </div>
+      <div class="route-detail">
+        <div class="route-row">🛣️ 國道 1 號</div>
+        <div class="route-row">🅿️ 目的地：大坑經補庫停車場</div>
+      </div>
+      <a href="https://maps.app.goo.gl/oiJYrmVANgSeK8jNA" target="_blank" class="map-btn-inline">
+        🗺️ 查看 Google Maps 路線
+      </a>
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="time-col"><div class="time-text">11:10<br>↓<br>14:00</div></div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-emoji">🥾</div>
+        <div>
+          <div class="card-title">大坑 9 號步道 ＋ 農夫市集</div>
+          <div class="card-subtitle">邊爬邊吃邊逛，累了就下山！</div>
+        </div>
+      </div>
+      <div class="card-body">
+        路線：<strong>9 號上山</strong>，<strong>9-1 號下山</strong><br>
+        沿路美食不能錯過 👇
+      </div>
+      <div class="food-list">
+        <div class="food-chip">🥙 江浙縉雲餅</div>
+        <div class="food-chip">🥟 林記煎包</div>
+        <div class="food-chip">🍋 原流檸檬飲</div>
+        <div class="food-chip">🍮 云頂豆花</div>
+        <div class="food-chip">🍵 張家本舖茶葉蛋</div>
+        <div class="food-chip">☕ 11 杯咖啡</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- AFTERNOON -->
+<div class="period-divider reveal">
+  <div class="period-pill afternoon">下午</div>
+  <div class="period-line" style="background: linear-gradient(to right, rgba(122,184,196,0.3), transparent);"></div>
+</div>
+
+<div class="timeline">
+
+  <div class="timeline-item reveal">
+    <div class="time-col"><div class="time-text">14:00<br>↓<br>14:30</div></div>
+    <div class="dot" style="border-color: var(--terracotta);"></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-emoji">🍄</div>
+        <div>
+          <div class="card-title">甜Q坊</div>
+          <div class="card-subtitle">椒鹽杏鮑菇 ＋ 甘梅紅薯條</div>
+        </div>
+      </div>
+      <div class="card-note">⏰ 尖峰時間可能需排隊約 30 分鐘，請耐心等候！</div>
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="time-col"><div class="time-text">14:30<br>↓<br>15:00</div></div>
+    <div class="dot" style="border-color: var(--terracotta);"></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-emoji">🥐</div>
+        <div>
+          <div class="card-title">吉爾斯手作烘焙</div>
+          <div class="card-subtitle">鹽可頌 🧂</div>
+        </div>
+      </div>
+      <div class="card-body">現烤鹽可頌，酥脆奶香，必買！</div>
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="time-col"><div class="time-text">15:00<br>↓<br>15:30</div></div>
+    <div class="dot" style="border-color: var(--terracotta);"></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-emoji">🍞</div>
+        <div>
+          <div class="card-title">麥仕佳烘焙坊</div>
+          <div class="card-subtitle">台中旅順店（北屯）・手撕包</div>
+        </div>
+      </div>
+      <div class="card-body">軟嫩手撕包，甜蜜收尾 🤤</div>
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="time-col"><div class="time-text">15:30<br>↓<br>17:00</div></div>
+    <div class="dot"></div>
+    <div class="card travel-card">
+      <div class="card-header">
+        <div class="card-emoji">🚗</div>
+        <div>
+          <div class="card-title">北屯 → 台中三井 Outlet</div>
+          <div class="card-subtitle">車程約 35 ～ 75 分鐘</div>
+        </div>
+      </div>
+      <div class="route-detail">
+        <div class="route-row">🛣️ 國 1 ＋ 國 4</div>
+        <div class="route-row">🅿️ MITSUI OUTLET 停車場 P1</div>
+      </div>
+      <div class="card-note" style="background:#fff3e0; border-color: var(--terracotta-light); color: #7a3010;">
+        ⚠️ 務必提前出發！塞車季節請預留充裕時間
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="time-col"><div class="time-text">17:00<br>↓<br>19:00</div></div>
+    <div class="dot" style="border-color: var(--sky);"></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-emoji">🛍️</div>
+        <div>
+          <div class="card-title">台中三井 Outlet</div>
+          <div class="card-subtitle">MITSUI OUTLET PARK 台中港</div>
+        </div>
+      </div>
+      <div class="card-body">盡情購物！血拼好時機 💳✨</div>
+    </div>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="time-col"><div class="time-text">19:00<br>↓<br>20:30</div></div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-emoji">🏠</div>
+        <div>
+          <div class="card-title">回程</div>
+          <div class="card-subtitle">目標 20:30 前抵達行天宮 2 號出口</div>
+        </div>
+      </div>
+      <div class="card-body">視路況而定，平安到家最重要 🙏</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- OPTIONAL -->
+<div class="map-section reveal">
+  <div class="section-label">OPTIONAL · 視情況而定</div>
+  <div class="section-title" style="font-family:'Noto Serif TC',serif; font-size:22px; color:var(--brown); margin-top:8px;">🌊 加碼景點：永安漁港</div>
+  <p style="font-size:13px; color:var(--ink-soft); margin-top:12px; max-width:480px; margin-left:auto; margin-right:auto; line-height:1.8; position:relative; z-index:1;">
+    台中三井 Outlet → 永安漁港 / 觀光漁市 / 海濱沙灘<br>
+    路線：台 61 線 or 國 3 ｜ 車程：約 35 分鐘<br>
+    🅿️ 永安漁港大型停車場
+  </p>
+  <div class="coord-display" style="margin-top:14px;">
+    🌅 日落時間：18:30 &nbsp;｜&nbsp; 趕得及就去看！
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="tips-section">
+  <div class="section-header" style="padding-top:0;">
+    <div class="section-label">TIPS</div>
+    <div class="section-title">📝 出發前提醒</div>
+  </div>
+  <div class="tips-grid reveal">
+    <div class="tip-card">
+      <div class="tip-icon">👟</div>
+      <div class="tip-title">穿著</div>
+      <div class="tip-text">建議穿運動鞋，步道坡度不小，舒適為主！</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💧</div>
+      <div class="tip-title">補水</div>
+      <div class="tip-text">爬山前備好水，沿路有飲料攤但別依賴</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌤️</div>
+      <div class="tip-title">防曬</div>
+      <div class="tip-text">帽子 + 防曬乳必備，山頂日照強烈</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚗</div>
+      <div class="tip-title">提早出發</div>
+      <div class="tip-text">北屯到 Outlet 路段容易塞車，務必預留時間</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💰</div>
+      <div class="tip-title">現金備用</div>
+      <div class="tip-text">步道沿路攤販多為現金，記得準備零錢</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📱</div>
+      <div class="tip-title">導航</div>
+      <div class="tip-text">停車場設「大坑經補庫停車場」 & Outlet P1</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>台中一日遊 🌿</strong>
+  大坑 × 烘焙巡禮 × 三井 Outlet · Have a wonderful day!
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
